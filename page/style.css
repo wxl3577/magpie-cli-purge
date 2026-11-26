@@ -267,6 +267,13 @@ button.text.primary:hover { color: var(--accent-fg); background: var(--accent); 
 /* ---- 全局策略(破限卡片:模式段控;人设/替换词在 Library) ---- */
 .prefs #policy > .row { border-top: 1px solid var(--line-2); }
 .prefs #policy .val .segs { flex: none; }
+.prefs #route-scope > .row { border-top: 1px solid var(--line-2); flex-wrap: wrap; }
+.prefs #route-scope .who { min-width: min(260px, 100%); }
+.prefs #route-scope .sub { white-space: normal; }
+.route-detail { padding: 0 14px 14px; font-size: 12px; }
+.route-detail label { display: block; }
+.route-detail textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 8px; resize: vertical; font: inherit; color: var(--fg); background: var(--card-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px; }
+.route-detail p { margin: 8px 0 0; line-height: 1.6; }
 
 /* ---- 替换词 from → to ---- */
 .word-input { flex: 1 1 0; min-width: 40px; }

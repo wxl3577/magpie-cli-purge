@@ -15,7 +15,7 @@
 <body>
 <!-- 全局一套策略:总闸 + 模式在破限卡片上;
      人设在下面的 Library 里选(共享资源,导入一次);
-     全局开关,没有按模型分组。 -->
+     可选仅对指定路由组生效。 -->
 
 <main class="view">
   <!-- options.get 失败时的只读报错行(app.js 画) -->
@@ -36,6 +36,7 @@
       </div>
       <!-- 全局模式:人设在下面的 Library 卡片里选 -->
       <div id="policy"></div>
+      <div id="route-scope"></div>
       <!-- 接管条件:多少工具才算真对话、query/环境缺了跳不跳(app.js 画) -->
       <div id="gate"></div>
     </div>

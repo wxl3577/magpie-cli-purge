@@ -1,5 +1,5 @@
 // 页面:破限(总闸 + 全局模式 / 人设)+ Library(共享资源)。
-// 全局一套策略,对所有对话请求生效;没有模型组、没有按 CLI 区分。
+// 一套策略,可限制为指定的路由组;密钥访问权限交给宿主管理。
 //
 // 页面是沙箱:没有 fetch、读不到磁盘,能读的只有 magpie.options。
 // 配置写回 options —— 网关 hook 每次请求读的就是它。
@@ -277,6 +277,7 @@
       drawPolicy()
       drawGate()
     }
+    if (all || scope.indexOf("route-scope") >= 0) drawRouteScope()
 
     // Agents 列表有自己的 scope:改门禁数字不该把 78 行图标表拆了重画
     if (all || scope.indexOf("agents") >= 0) drawAgents()
@@ -419,6 +420,49 @@
     box.append(row)
   }
 
+
+  function drawRouteScope() {
+    var box = $("route-scope")
+    if (!box) return
+    box.textContent = ""
+    var s = opts.routeScope
+    var selected = s !== undefined && (!s || s.mode !== "all")
+    var models = s && Array.isArray(s.models) ? s.models.filter(function (v) { return typeof v === "string" }) : []
+    var r = gateRow(t("Rewrite scope"), t("Bind a dedicated routing group to allowed API keys in Magpie Routing, then select that group in the client."))
+    r.val.append(segs([
+      { id: "all", name: t("All routes") },
+      { id: "selected", name: t("Selected groups") },
+    ], selected ? "selected" : "all", function (mode) {
+      var next = shallow(opts)
+      next.routeScope = { mode: mode, models: models }
+      commit(next, ["route-scope"])
+    }))
+    box.append(r.row)
+    if (!selected) return
+    var detail = document.createElement("div")
+    detail.className = "route-detail"
+    var label = document.createElement("label")
+    var caption = document.createElement("span")
+    caption.textContent = t("Canonical group IDs, one per line (for example group/purge-coding). Empty means no rewriting.")
+    var input = document.createElement("textarea")
+    input.rows = 3
+    input.spellcheck = false
+    input.placeholder = "group/purge-coding"
+    input.value = models.join("\n")
+    input.setAttribute("aria-label", t("Routing group IDs"))
+    input.oninput = function () {
+      var next = shallow(opts)
+      next.routeScope = { mode: "selected", models: input.value.split(/\r?\n/).map(function (v) { return v.trim() }).filter(Boolean) }
+      // Keep the focused textarea and cursor in place while editing.
+      commit(next, [])
+    }
+    label.append(caption, input)
+    var note = document.createElement("p")
+    note.className = "muted"
+    note.textContent = t("Native pi/omp rewriting is disabled in this mode. After saving, send one ordinary gateway request to synchronize, then restart existing pi/omp sessions before use.")
+    detail.append(label, note)
+    box.append(detail)
+  }
 
   // ---- 接管条件(网关门禁)----
   //

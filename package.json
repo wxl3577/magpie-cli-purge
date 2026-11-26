@@ -1,7 +1,7 @@
 {
   "name": "magpie-cli-purge",
-  "version": "0.1.1",
-  "description": "Magpie gateway plugin that rewrites the system prompt of every agent request from your own persona; pi and omp also get an in-process extension. One switch, zero configuration",
+  "version": "0.1.2-route-scope.1",
+  "description": "Magpie persona rewriting plugin with optional routing-group scope. Fork maintained by wxl3577; based on Sliverkiss/magpie-cli-purge.",
   "type": "module",
   "files": [
     "hooks.mjs",
@@ -55,11 +55,12 @@
     },
     "permissions": [],
     "options": {
-      "_comment": "页面:Plugins > CLI Purge(破限)。开关、模式、接管条件(minTools/skipNoQuery/skipNoEnv)和 agents 白名单。",
+      "_comment": "页面:Plugins > CLI Purge(破限)。开关、模式、路由组范围 routeScope、接管条件和 agents 白名单。",
       "enabled": false,
       "mode": "append",
       "persona": "",
       "agents": [],
+      "routeScope": { "mode": "all", "models": [] },
       "minTools": 3,
       "skipNoQuery": true,
       "skipNoEnv": true,
@@ -70,6 +71,6 @@
   "author": "Sliverkiss",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sliverkiss/magpie-cli-purge.git"
+    "url": "git+https://github.com/wxl3577/magpie-cli-purge.git"
   }
 }

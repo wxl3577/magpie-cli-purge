@@ -282,6 +282,50 @@ test("四种协议都改得动", async () => {
   }
 })
 
+for (const protocol of ["anthropic", "chat", "responses", "gemini"]) {
+  test(`${protocol}: only selected routes are rewritten, ordinary bodies stay identical`, async () => {
+    writePlugins({ enabled: true, mode: "append", persona: PERSONA, routeScope: { mode: "selected", models: ["group/purge-coding"] } })
+    const bodies = () => ({
+      anthropic: { tools: [{}, {}, {}], system: HOST },
+      chat: chat(HOST),
+      responses: { tools: [{}, {}, {}], instructions: HOST },
+      gemini: { tools: [{}, {}, {}], systemInstruction: { parts: [{ text: HOST }] } },
+    })[protocol]
+    for (const model of ["provider/model", "group/purge-coding-extra", "group/purge-coding"]) {
+      const body = bodies()
+      const original = JSON.stringify(body)
+      const { ctx, reports } = ctxFor({ protocol, model })
+      const result = await onRequest(body, ctx)
+      if (model === "group/purge-coding") {
+        assert.equal(result, body)
+        assert.ok(JSON.stringify(body).includes(PERSONA))
+        assert.equal(reports.at(-1)[0], "ready")
+      } else {
+        assert.equal(result, undefined)
+        assert.equal(JSON.stringify(body), original)
+        assert.equal(reports.at(-1)[0], "skipped")
+      }
+    }
+  })
+}
+
+test("switching scope removes pi/omp files and disables state even on skipped requests", async () => {
+  const options = { enabled: true, mode: "append", persona: PERSONA }
+  writePlugins(options)
+  await onRequest(chat(HOST), ctxFor().ctx)
+  const files = [PI_EXT, OMP_EXT].map((dir) => join(dir, "magpie-cli-purge.ts"))
+  for (const file of files) assert.equal(existsSync(file), true)
+  writePlugins({ ...options, routeScope: { mode: "selected", models: [] } })
+  assert.equal(await onRequest(chat(HOST), ctxFor().ctx), undefined)
+  for (const file of files) assert.equal(existsSync(file), false)
+  const state = () => JSON.parse(readFileSync(join(HOME, ".magpie-cli-purge", "purge.json"), "utf8"))
+  assert.equal(state().enabled, false)
+  writePlugins({ ...options, routeScope: { mode: "all" } })
+  await onRequest(chat(HOST), ctxFor().ctx)
+  for (const file of files) assert.equal(existsSync(file), true)
+  assert.equal(state().enabled, true)
+})
+
 test("body 不是对象时原样放行,不抛", async () => {
   writePlugins({ enabled: true, mode: "append", persona: PERSONA })
   for (const bad of [null, undefined, "x", 42]) {

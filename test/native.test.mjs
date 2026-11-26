@@ -83,6 +83,18 @@ test("关掉之后立刻恢复原样", async () => {
   assert.equal(await before(event(HOST)), undefined, "关了就不该再替换")
 })
 
+test("already-loaded native extension stops when scoped state is synchronized", async () => {
+  const options = { enabled: true, mode: "strict", persona: PERSONA }
+  writeState(options)
+  assert.ok(await before(event(HOST)))
+  writeState({ ...options, routeScope: { mode: "selected", models: ["group/purge-coding"] } })
+  assert.equal(await before(event(HOST)), undefined)
+  writeState({ ...options, routeScope: { mode: "all" } })
+  assert.ok(await before(event(HOST)))
+  writeState({ ...options, native: false })
+  assert.equal(await before(event(HOST)), undefined)
+})
+
 test("状态文件读不出来时不动,不抛", async () => {
   writeState({ enabled: true, mode: "append", persona: PERSONA })
   const missing = join(HOME, "nope.json")

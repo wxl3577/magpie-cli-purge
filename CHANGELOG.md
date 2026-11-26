@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2-route-scope.1 (wxl3577 Fork)
+
+- 增加“全部路由 / 指定路由组”范围设置；按宿主 ctx.model 精确匹配完整组 ID。
+- 结合官方 Magpie 路由组的密钥绑定控制哪些客户端可以使用；不改宿主二进制。
+- 指定范围的空/无效配置不改写任何请求；缺省保持上游行为。
+- 指定范围时禁用 pi/omp 原生扩展并同步禁用状态，避免在路由前改写。
+- 修复 native:false 时已加载扩展仍可能生效的问题。
+- 增加范围、四协议、原生扩展和页面保存/丢弃测试，修复 Windows 测试文件路径。
+
 ## 0.1.1
 
 - 修 strict 模式在 anthropic 协议下漏清 `messages` 里的宿主 system/developer 块：Claude Desktop / Code 会把系统提示词同时发在 `body.system` 和 `messages` 里，只改前者时上游仍按那份大的走，人设不生效

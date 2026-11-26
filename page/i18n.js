@@ -7,6 +7,13 @@
 ;(function () {
   var TABLE = {
     en: {
+      "Rewrite scope": "Rewrite scope",
+      "All routes": "All routes",
+      "Selected groups": "Selected groups",
+      "Routing group IDs": "Routing group IDs",
+      "Bind a dedicated routing group to allowed API keys in Magpie Routing, then select that group in the client.": "Bind a dedicated routing group to allowed API keys in Magpie Routing, then select that group in the client.",
+      "Canonical group IDs, one per line (for example group/purge-coding). Empty means no rewriting.": "Canonical group IDs, one per line (for example group/purge-coding). Empty means no rewriting.",
+      "Native pi/omp rewriting is disabled in this mode. After saving, send one ordinary gateway request to synchronize, then restart existing pi/omp sessions before use.": "Native pi/omp rewriting is disabled in this mode. After saving, send one ordinary gateway request to synchronize, then restart existing pi/omp sessions before use.",
       "Purge": "Purge",
       "Off": "Off",
       "On": "On",
@@ -65,6 +72,13 @@
       "Could not load the settings. The page is read-only; it retries when you come back.": "Could not load the settings. The page is read-only; it retries when you come back.",
     },
     zh: {
+      "Rewrite scope": "启用范围",
+      "All routes": "全部路由",
+      "Selected groups": "指定路由组",
+      "Routing group IDs": "路由组 ID",
+      "Bind a dedicated routing group to allowed API keys in Magpie Routing, then select that group in the client.": "在 Magpie 路由中将专用路由组绑定给允许使用的 API 密钥，然后在客户端选择该组。",
+      "Canonical group IDs, one per line (for example group/purge-coding). Empty means no rewriting.": "每行一个完整路由组 ID，例如 group/purge-coding。留空表示全部不改写。",
+      "Native pi/omp rewriting is disabled in this mode. After saving, send one ordinary gateway request to synchronize, then restart existing pi/omp sessions before use.": "此模式会关闭 pi/omp 原生改写。保存后先发送一次普通网关请求以同步状态，再重启已有的 pi/omp 会话后使用。",
       "Purge": "破限",
       "Off": "关",
       "On": "开",

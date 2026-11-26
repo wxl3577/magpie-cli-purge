@@ -7,13 +7,12 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { readFileSync } from "node:fs"
-import { join } from "node:path"
 
 import { parsePersona, describePersona } from "../lib/persona.mjs"
 
 // 页面那一份:在假 window 上求值,取出它挂的函数
 const win = {}
-new Function("window", readFileSync(join(new URL("..", import.meta.url).pathname, "page", "persona.js"), "utf8"))(win)
+new Function("window", readFileSync(new URL("../page/persona.js", import.meta.url), "utf8"))(win)
 const pageParse = win.__PERSONA__.parsePersona
 
 // ---- 格式 ----

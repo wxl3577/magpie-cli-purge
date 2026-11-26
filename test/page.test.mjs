@@ -9,8 +9,9 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
+import { fileURLToPath } from "node:url"
 
-const PAGE = join(new URL("..", import.meta.url).pathname, "page")
+const PAGE = join(fileURLToPath(new URL("..", import.meta.url)), "page")
 const read = (f) => readFileSync(join(PAGE, f), "utf8")
 
 // ---- 最小 DOM ----
@@ -20,7 +21,7 @@ const read = (f) => readFileSync(join(PAGE, f), "utf8")
 
 const NODE_IDS = [
   "load-error", "switch-segs", "enabled-name", "enabled-sub", "base-head", "base-note",
-  "policy", "gate", "agents", "agents-head", "agents-note", "library-head", "library-note",
+  "policy", "route-scope", "gate", "agents", "agents-head", "agents-note", "library-head", "library-note",
   "personas", "persona-rows", "personas-head", "personas-note",
   "persona-import", "persona-file", "persona-msg", "foot", "saved",
   "savebar", "savebar-note", "savebar-discard", "savebar-save",
@@ -206,6 +207,56 @@ test("启动不炸:模式行、78 家 agent、门禁三项、人设空态都画�
   const rows = byId.get("persona-rows")
   assert.equal(rows.children.length, 1, "空库该画一条空态")
   assert.match(rows.children[0].textContent, /No personas yet/, "空态文案")
+})
+
+test("route scope edits preserve cursor, save with persona options, and discard correctly", async () => {
+  const original = { enabled: true, persona: "original persona", customOption: 7 }
+  const { byId, bridge } = boot(original)
+  await settle()
+  const scope = () => byId.get("route-scope")
+  const buttons = () => scope().children[0].children[1].children[0]
+  buttons().children[2].onclick({}) // selected, initially empty
+  assert.match(scope().textContent, /Empty means no rewriting/)
+  assert.match(scope().textContent, /restart existing pi\/omp/)
+  const input = scope().children[1].children[0].children[1]
+  input.value = " group/a \n\ngroup/b\n"
+  input.oninput()
+  assert.equal(scope().children[1].children[0].children[1], input)
+  byId.get("savebar-save").onclick({})
+  await settle()
+  assert.deepEqual(bridge.written.routeScope, { mode: "selected", models: ["group/a", "group/b"] })
+  assert.equal(bridge.written.persona, original.persona)
+  assert.equal(bridge.written.customOption, 7)
+  buttons().children[1].onclick({}) // all
+  byId.get("savebar-discard").onclick({})
+  assert.equal(scope().children[1].children[0].children[1].value, "group/a\ngroup/b")
+  buttons().children[1].onclick({})
+  byId.get("savebar-save").onclick({})
+  await settle()
+  assert.equal(bridge.written.routeScope.mode, "all")
+})
+
+test("selected empty list is saved explicitly and Chinese controls explain native sync", async () => {
+  const { byId, bridge } = boot({ enabled: true }, { lang: "zh" })
+  await settle()
+  const scope = byId.get("route-scope")
+  scope.children[0].children[1].children[0].children[2].onclick({})
+  assert.match(scope.textContent, /启用范围/)
+  assert.match(scope.textContent, /留空表示全部不改写/)
+  assert.match(scope.textContent, /同步状态/)
+  byId.get("savebar-save").onclick({})
+  await settle()
+  assert.deepEqual(bridge.written.routeScope, { mode: "selected", models: [] })
+})
+
+test("malformed scope shows selected mode and survives unrelated gate edits", async () => {
+  const { byId, bridge } = boot({ routeScope: null })
+  await settle()
+  assert.match(byId.get("route-scope").textContent, /Empty means no rewriting/)
+  byId.get("gate").children[0].children[1].children[0].children[2].onclick({})
+  byId.get("savebar-save").onclick({})
+  await settle()
+  assert.equal(bridge.written.routeScope, null)
 })
 
 test("Agents 列表:名单里的常驻,名单外的折起来,按钮能展开收起", async () => {

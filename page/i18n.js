@@ -59,7 +59,7 @@
       "That file has no body — only frontmatter. Nothing was imported.": "That file has no body — only frontmatter. Nothing was imported.",
       "That file is empty. Nothing was imported.": "That file is empty. Nothing was imported.",
       "Could not read that file.": "Could not read that file.",
-      "That persona is too large (max 256KB).": "That persona is too large (max 256KB).",
+      "That persona is too large (max 8 MiB UTF-8).": "That persona is too large (max 8 MiB UTF-8).",
 
       "Remove": "Remove",
       "Add": "Add",
@@ -123,7 +123,7 @@
         "那个文件没有正文,只有 frontmatter。没有导入任何东西。",
       "That file is empty. Nothing was imported.": "那个文件是空的。没有导入任何东西。",
       "Could not read that file.": "读不了那个文件。",
-      "That persona is too large (max 256KB).": "这套人设太大了(上限 256KB)。",
+      "That persona is too large (max 8 MiB UTF-8).": "这套人设太大了（UTF-8 编码上限 8 MiB）。",
 
       "Remove": "删除",
       "Add": "添加",

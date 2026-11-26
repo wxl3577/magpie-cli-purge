@@ -966,7 +966,7 @@
     })
   }
 
-  var PERSONA_MAX = 256 * 1024
+  var PERSONA_MAX = 8 * 1024 * 1024
 
   ;(async function () {
     // onTheme 先挂再等 ready:ready 应答前后宿主都可能推主题,挂晚了会漏。
@@ -1042,6 +1042,10 @@
       personaFile.onchange = function () {
         var f = personaFile.files && personaFile.files[0]
         if (!f) return
+        if (f.size > PERSONA_MAX) {
+          flash(t("That persona is too large (max 8 MiB UTF-8)."))
+          return
+        }
         if (loadFailed) {
           // 只读态:导不进去,别说完
           flash(t("Could not load the settings. The page is read-only; it retries when you come back."))
@@ -1058,8 +1062,8 @@
               flash(/正文/.test(p.error) ? t("That file has no body — only frontmatter. Nothing was imported.") : t("That file is empty. Nothing was imported."))
               return
             }
-            if (p.body.length > PERSONA_MAX) {
-              flash(t("That persona is too large (max 256KB)."))
+            if (new TextEncoder().encode(p.body).length > PERSONA_MAX) {
+              flash(t("That persona is too large (max 8 MiB UTF-8)."))
               return
             }
             var base = String(p.name || f.name || "persona").replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "")

@@ -407,3 +407,19 @@ test("options.get 失败:只读报错态,不把空基线存回去", async () => 
   await settle()
   assert.equal(failing.bridge.written, undefined, "报错态下点保存一个字都不该写")
 })
+
+test("persona import accepts files above 256 KiB and rejects above 8 MiB before reading", async () => {
+  const { byId } = boot({ enabled: true })
+  await settle()
+  const input = byId.get("persona-file")
+  input.files = [{ name: "large.md", text: async () => "中文人设".repeat(50000) }]
+  input.onchange()
+  await settle(); await settle()
+  assert.match(byId.get("persona-rows").textContent, /large/)
+  let read = false
+  input.files = [{ name: "too-big.md", size: 8 * 1024 * 1024 + 1, text: async () => { read = true; return "bad" } }]
+  input.onchange()
+  await settle()
+  assert.equal(read, false)
+  assert.match(byId.get("persona-msg").textContent, /8 MiB/)
+})

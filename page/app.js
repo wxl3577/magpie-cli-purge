@@ -836,7 +836,7 @@
         pendingFlush = false
         if (manual) showSaved()
       },
-      function () {
+      function (error) {
         // 失败保留草稿(回滚会把用户刚改的东西吞掉),1200ms 后重试,最多 2 次。
         writing = false
         setSaveButtons(true)
@@ -847,7 +847,8 @@
             if (dirty() && !writing) persist(false)
           }, RETRY_MS)
         } else {
-          flash(t("Could not save. The gateway did not accept it."), "saved")
+          var detail = error && error.message ? String(error.message) : ""
+          flash(t("Could not save. Your draft is preserved.") + (detail ? " " + detail : ""), "saved")
         }
         updateSavebar()
       },

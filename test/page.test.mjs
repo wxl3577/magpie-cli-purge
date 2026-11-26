@@ -163,6 +163,25 @@ const settle = async () => {
   for (let i = 0; i < 5; i++) await Promise.resolve()
 }
 
+test("failed save retains the persona draft and shows the underlying error in Chinese", async () => {
+  const { byId, magpie } = boot({ enabled: true, library: { personas: {} } }, { lang: "zh" })
+  await settle()
+  magpie.options.set = () => Promise.reject(new Error("人设上传连接失败：Failed to fetch"))
+  const file = { name: "sample.md", size: 12, text: async () => "sample persona" }
+  const input = byId.get("persona-file")
+  input.files = [file]
+  input.onchange()
+  await settle()
+  for (let i = 0; i < 3; i++) {
+    byId.get("savebar-save").onclick({})
+    await settle()
+  }
+  assert.equal(byId.get("savebar").hidden, false)
+  assert.match(byId.get("persona-rows").textContent, /sample/)
+  assert.match(byId.get("saved").textContent, /草稿已保留.*Failed to fetch/)
+  assert.doesNotMatch(byId.get("saved").textContent, /滚回/)
+})
+
 // Agents 列表的行:名单里的在顶层,名单外的在折叠区里(宿主侧边栏同款)
 function agentRows(byId) {
   const out = []

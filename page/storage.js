@@ -3,11 +3,17 @@
   var MAX = 8 * 1024 * 1024
   var token = document.querySelector('meta[name="purge-token"]').content
   async function post(path, body) {
-    var response = await fetch(new URL(path, location.href), {
-      method: "POST", headers: { "Content-Type": "application/json", "X-Purge-Token": token }, body: JSON.stringify(body),
-    })
-    var result = await response.json()
-    if (!response.ok) throw new Error(result.error || "Persona upload failed")
+    var response
+    try {
+      response = await fetch(new URL(path, location.href), {
+        method: "POST", headers: { "Content-Type": "application/json", "X-Purge-Token": token }, body: JSON.stringify(body),
+      })
+    } catch (error) {
+      throw new Error("人设上传连接失败：" + (error.message || error))
+    }
+    var result
+    try { result = await response.json() } catch (_) { throw new Error("人设上传接口返回 HTTP " + response.status + "，请刷新插件页面后重试。") }
+    if (!response.ok) throw new Error(result.error || "Persona upload failed (HTTP " + response.status + ")")
     return result
   }
   var uploaded = new Map()

@@ -72,3 +72,21 @@ test("browser save adapter uploads large bodies and keeps each request below pro
   const bad = { note: "a".repeat(65000) }
   await assert.rejects(magpie.options.set(bad), /metadata/)
 })
+
+test("browser upload reports network and proxy HTTP errors without saving incomplete options", async () => {
+  for (const [fakeFetch, message] of [
+    [async () => { throw new TypeError("Failed to fetch") }, /上传连接失败.*Failed to fetch/],
+    [async () => new Response("<html>proxy rejected</html>", { status: 403 }), /HTTP 403/],
+    [async () => Response.json({ error: "Invalid upload token; refresh the page" }, { status: 403 }), /Invalid upload token/],
+  ]) {
+    let wrote = false
+    const magpie = { options: { set: async () => { wrote = true } } }
+    new Function("magpie", "document", "location", "fetch", readFileSync(new URL("../page/storage.js", import.meta.url), "utf8"))(
+      magpie, { querySelector: () => ({ content: token }) }, { href: base }, fakeFetch,
+    )
+    const draft = { library: { personas: { new: { name: "draft", body: "keep this draft" } } } }
+    await assert.rejects(magpie.options.set(draft), message)
+    assert.equal(wrote, false)
+    assert.equal(draft.library.personas.new.body, "keep this draft")
+  }
+})

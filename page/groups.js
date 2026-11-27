@@ -1,8 +1,9 @@
 // agent 注册表:从 magpie 宿主源码 (internal/agent/*.go) 提取的权威表。
 // id = 宿主网关 ctx.agent 的真实取值;名字 = 宿主 UI 显示名,不是猜的。
+// Minis 为运行日志确认的自定义客户端标识，保留大小写并使用通用图标。
 // 图标:彩色走 img,单色走 MASK data: 内联(宿主沙箱的 mask 外链被 CORS 掐死)。
 ;(function () {
-  var CLIS = ["agy", "aionui", "air", "air-ide", "alma", "ante", "antigravity", "aside", "astrbot", "atomcode", "cindy", "claude", "claude-desktop", "claude-science", "cline", "codex", "commandcode", "copilot", "copilot-jetbrains", "crush", "curl", "cursor", "cursor-local", "deveco", "devin", "droid", "dsh", "empryo", "fx", "gemini", "goose", "grok", "grok-app", "hanako", "hermes", "jcode", "kimi", "kimi-code-desktop", "kirocrew", "liveagent", "lody", "magpie", "mimocode", "minimax-code", "morph", "mothx", "muse", "newmax", "omo", "omp", "openbot", "openchamber", "openclaw", "opencode", "openpencil", "pencil", "penguin", "pi", "pi-desktop", "prime-agent", "qoder", "qoder-cn", "qwen", "qwenpaw", "raft", "raycast", "reasonix", "snow", "stepcode", "t3code", "vscode", "vscode-insiders", "vscodium", "workbuddy", "workbuddy-ai", "zcode", "zed", "zoo-code"]
+  var CLIS = ["agy", "aionui", "air", "air-ide", "alma", "ante", "antigravity", "aside", "astrbot", "atomcode", "cindy", "claude", "claude-desktop", "claude-science", "cline", "codex", "commandcode", "copilot", "copilot-jetbrains", "crush", "curl", "cursor", "cursor-local", "deveco", "devin", "droid", "dsh", "empryo", "fx", "gemini", "goose", "grok", "grok-app", "hanako", "hermes", "jcode", "kimi", "kimi-code-desktop", "kirocrew", "liveagent", "lody", "magpie", "mimocode", "minimax-code", "Minis", "morph", "mothx", "muse", "newmax", "omo", "omp", "openbot", "openchamber", "openclaw", "opencode", "openpencil", "pencil", "penguin", "pi", "pi-desktop", "prime-agent", "qoder", "qoder-cn", "qwen", "qwenpaw", "raft", "raycast", "reasonix", "snow", "stepcode", "t3code", "vscode", "vscode-insiders", "vscodium", "workbuddy", "workbuddy-ai", "zcode", "zed", "zoo-code"]
   var NAMES = {
 "agy": "Antigravity CLI",
 "aionui": "AionUi",
@@ -48,6 +49,7 @@
 "magpie": "magpie",
 "mimocode": "MiMo Code",
 "minimax-code": "MiniMax Code",
+"Minis": "Minis",
 "morph": "Mister Morph",
 "mothx": "MothX",
 "muse": "Muse Code",

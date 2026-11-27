@@ -8,7 +8,7 @@
 
 **人设改写插件** —— [magpie](https://usemagpie.ai) 专用。
 
-把经过 magpie 网关的 agent 请求里的系统提示词换成你自己的人设：Claude Code、Codex、pi、omp、dsh、grok 等 78 家经网关的 agent 全部生效；pi / omp 额外在进程内再装一层原生扩展。
+把经过 magpie 网关的 agent 请求里的系统提示词换成你自己的人设：Claude Code、Codex、pi、omp、dsh、grok 等 79 家经网关的 agent 全部生效；pi / omp 额外在进程内再装一层原生扩展。
 
 ## 功能
 
@@ -53,6 +53,8 @@ magpie plugin add github:wxl3577/magpie-cli-purge
 ```json
 "routeScope": { "mode": "selected", "models": ["group/purge-coding"] }
 ```
+
+Minis 客户端的 Agent 标识为 `Minis`（区分大小写），可在 Agents 列表单独开启。启用 Agent 后仍受上面的路由组范围与接管条件约束；客户端发送普通模型 ID 时，不会命中仅列出专用路由组的范围。
 
 ## 模式
 

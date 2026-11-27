@@ -1,6 +1,6 @@
 {
   "name": "magpie-cli-purge",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Magpie persona rewriting plugin with optional routing-group scope. Fork maintained by wxl3577; based on Sliverkiss/magpie-cli-purge.",
   "type": "module",
   "main": "./index.mjs",
